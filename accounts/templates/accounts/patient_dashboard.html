@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient Dashboard</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f6fa;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        padding-top: 50px;
+    }
+
+    .dashboard-container {
+        background: #fff;
+        padding: 40px 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        width: 400px;
+        text-align: center;
+    }
+
+    .dashboard-container h2 {
+        color: #6C63FF;
+        margin-bottom: 20px;
+    }
+
+    .dashboard-container p {
+        font-size: 16px;
+        margin: 8px 0;
+        color: #555;
+    }
+
+    .dashboard-container img {
+        margin-top: 20px;
+        border-radius: 50%;
+        border: 3px solid #6C63FF;
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+    }
+
+    .dashboard-container .info {
+        text-align: left;
+        margin-top: 20px;
+    }
+
+    .dashboard-container .info p {
+        margin: 5px 0;
+    }
+</style>
+</head>
+<body>
+
+<div class="dashboard-container">
+    <h2>Patient Dashboard</h2>
+    <div class="info">
+        <p><strong>Name:</strong> {{ profile.user.first_name }} {{ profile.user.last_name }}</p>
+        <p><strong>Email:</strong> {{ profile.user.email }}</p>
+        <p><strong>Address:</strong> {{ profile.address_line1 }}, {{ profile.city }}</p>
+    </div>
+    <img src="{{ profile.profile_pic.url }}" alt="Profile Picture">
+</div>
+
+</body>
+</html>

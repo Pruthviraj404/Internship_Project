@@ -1,0 +1,9 @@
+<h2>Doctor Dashboard</h2>
+<p>Welcome Dr. {{ profile.user.first_name }} {{ profile.user.last_name }}</p>
+<p>Email: {{ profile.user.email }}</p>
+<p>Address: {{ profile.address_line1 }}, {{ profile.city }}</p>
+{% if user.profile.profile_picture %}
+    <img src="{{ user.profile.profile_picture.url }}" alt="Profile Pic" width="150" height="150">
+{% else %}
+    <p>No profile picture uploaded</p>
+{% endif %}
